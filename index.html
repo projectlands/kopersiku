@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kas Akuntan Koperasi - Buku Tabungan (Fixed)</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <h1 class="text-center mb-4">Aplikasi Kas Koperasi - Buku Tabungan & Multi-Akun (Fixed)</h1>
+        
+        <!-- Form Tambah Akun -->
+        <div class="card mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5>Tambah Akun Baru</h5>
+            </div>
+            <div class="card-body">
+                <form id="akunForm">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <label for="namaAkun" class="form-label">Nama Akun</label>
+                            <input type="text" class="form-control" id="namaAkun" placeholder="Misal: Kas Tunai" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="saldoAwal" class="form-label">Saldo Awal (Rp)</label>
+                            <input type="number" class="form-control" id="saldoAwal" min="0" step="0.01" value="0">
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Tambah Akun</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Form Tambah Anggota -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5>Tambah Anggota Koperasi</h5>
+            </div>
+            <div class="card-body">
+                <form id="anggotaForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="namaAnggota" class="form-label">Nama Anggota</label>
+                            <input type="text" class="form-control" id="namaAnggota" placeholder="Misal: John Doe" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="saldoAwalAnggota" class="form-label">Saldo Awal Tabungan (Rp)</label>
+                            <input type="number" class="form-control" id="saldoAwalAnggota" min="0" step="0.01" value="0">
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                            <button type="submit" class="btn btn-outline-primary w-100">Tambah Anggota</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Form Input Transaksi Umum -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5>Tambah Transaksi Umum</h5>
+            </div>
+            <div class="card-body">
+                <form id="transaksiForm">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="tanggal" class="form-label">Tanggal</label>
+                            <input type="date" class="form-control" id="tanggal" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="keterangan" class="form-label">Keterangan</label>
+                            <input type="text" class="form-control" id="keterangan" placeholder="Misal: Pembayaran gaji" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="akunDebet" class="form-label">Akun Debet</label>
+                            <select class="form-select" id="akunDebet" required>
+                                <option value="">Pilih Akun</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="akunKredit" class="form-label">Akun Kredit</label>
+                            <select class="form-select" id="akunKredit" required>
+                                <option value="">Pilih Akun</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="jumlah" class="form-label">Jumlah (Rp)</label>
+                            <input type="number" class="form-control" id="jumlah" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-success w-100">Tambah</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Form Transaksi Tabungan -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5>Transaksi Buku Tabungan</h5>
+            </div>
+            <div class="card-body">
+                <form id="tabunganForm">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <label for="tanggalTabungan" class="form-label">Tanggal</label>
+                            <input type="date" class="form-control" id="tanggalTabungan" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="anggotaTabungan" class="form-label">Anggota</label>
+                            <select class="form-select" id="anggotaTabungan" required>
+                                <option value="">Pilih Anggota</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="jenisTransaksi" class="form-label">Jenis</label>
+                            <select class="form-select" id="jenisTransaksi" required>
+                                <option value="">Pilih Jenis</option>
+                                <option value="setoran">Setoran</option>
+                                <option value="penarikan">Penarikan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="jumlahTabungan" class="form-label">Jumlah (Rp)</label>
+                            <input type="number" class="form-control" id="jumlahTabungan" min="0.01" step="0.01" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="keteranganTabungan" class="form-label">Keterangan</label>
+                            <input type="text" class="form-control" id="keteranganTabungan" placeholder="Misal: Setoran bulanan" required>
+                        </div>
+                        <div class="col-md-1 d-flex align-items-end">
+                            <button type="submit" class="btn btn-warning w-100">Proses</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ringkasan Total -->
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5>Ringkasan Total Keseluruhan</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <h4 id="totalDebet" class="text-success">Rp 0</h4>
+                        <p class="mb-0">Total Debet</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4 id="totalKredit" class="text-danger">Rp 0</h4>
+                        <p class="mb-0">Total Kredit</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4 id="saldoTotal" class="text-primary">Rp 0</h4>
+                        <p class="mb-0">Saldo Total</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ringkasan Akun -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5>Ringkasan Saldo per Akun</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Nama Akun</th>
+                            <th>Saldo (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelAkun">
+                        <!-- Data akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Daftar Anggota -->
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5>Daftar Anggota Koperasi</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>No. Tabungan</th>
+                            <th>Nama</th>
+                            <th>Saldo Tabungan (Rp)</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelAnggota">
+                        <!-- Data akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tabel Transaksi Umum -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+                <h5>Daftar Transaksi Umum</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                            <th>Akun Debet</th>
+                            <th>Akun Kredit</th>
+                            <th>Jumlah (Rp)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelBody">
+                        <!-- Data akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tabel Transaksi Tabungan -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center bg-danger text-white">
+                <h5>Riwayat Transaksi Tabungan</h5>
+                <button id="hapusSemua" class="btn btn-outline-light btn-sm">Hapus Semua Data</button>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Anggota</th>
+                            <th>Jenis</th>
+                            <th>Jumlah (Rp)</th>
+                            <th>Keterangan</th>
+                            <th>Saldo Setelah</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelTabungan">
+                        <!-- Data akan dimuat di sini -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal untuk Buku Tabungan Per Anggota -->
+    <div class="modal fade" id="modalBukuTabungan" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Buku Tabungan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Jumlah (Rp)</th>
+                                <th>Keterangan</th>
+                                <th>Saldo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalTabel">
+                            <!-- Data modal -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        console.log('Aplikasi dimuat - cek console untuk debug');
+        
+        // Inisialisasi data dari localStorage
+        let akunList = JSON.parse(localStorage.getItem('akunKas')) || [];
+        let anggotaList = JSON.parse(localStorage.getItem('anggotaKas')) || [];
+        let transaksiUmum = JSON.parse(localStorage.getItem('transaksiKas')) || [];
+        let transaksiTabungan = JSON.parse(localStorage.getItem('transaksiTabungan')) || [];
+
+        // Inisialisasi akun default jika belum ada
+        if (!akunList.find(a => a.nama === 'Kas')) {
+            akunList.push({ id: 'kas_default', nama: 'Kas', saldo: 0 });
+            console.log('Akun default "Kas" dibuat');
+        }
+        if (!akunList.find(a => a.nama === 'Tabungan Anggota')) {
+            akunList.push({ id: 'tabungan_default', nama: 'Tabungan Anggota', saldo: 0 });
+            console.log('Akun default "Tabungan Anggota" dibuat');
+        }
+
+        // Fungsi untuk update dropdown akun
+        function updateDropdownAkun() {
+            const debetSelect = document.getElementById('akunDebet');
+            const kreditSelect = document.getElementById('akunKredit');
+            debetSelect.innerHTML = '<option value="">Pilih Akun</option>';
+            kreditSelect.innerHTML = '<option value="">Pilih Akun</option>';
+            akunList.forEach(akun => {
+                const option = `<option value="${akun.id}">${akun.nama}</option>`;
+                debetSelect.insertAdjacentHTML('beforeend', option);
+                kreditSelect.insertAdjacentHTML('beforeend', option);
+            });
+            console.log('Dropdown akun diupdate, total akun:', akunList.length);
+        }
+
+        // Fungsi untuk update dropdown anggota
+        function updateDropdownAnggota() {
+            const select = document.getElementById('anggotaTabungan');
+            select.innerHTML = '<option value="">Pilih Anggota</option>';
+            anggotaList.forEach(anggota => {
+                const option = `<option value="${anggota.id}">${anggota.noTabungan} - ${anggota.nama}</option>`;
+                select.insertAdjacentHTML('beforeend', option);
+            });
+            console.log('Dropdown anggota diupdate, total anggota:', anggotaList.length);
+        }
+
+        // Fungsi hitung total kumulatif dari transaksi (fix untuk akurasi)
+        function hitungTotalKumulatif() {
+            let totalDebet = 0;
+            let totalKredit = 0;
+            transaksiUmum.forEach(item => {
+                totalDebet += item.akunDebet === 'kas_default' ? item.jumlah : 0; // Sederhana, adjust jika perlu
+                totalKredit += item.akunKredit === 'kas_default' ? item.jumlah : 0;
+            });
+            transaksiTabungan.forEach(item => {
+                if (item.jenis === 'setoran') {
+                    totalKredit += item.jumlah; // Setoran: kredit kas
+                } else {
+                    totalDebet += item.jumlah; // Penarikan: debet kas
+                }
+            });
+            return { totalDebet, totalKredit };
+        }
+
+        // Fungsi render tabel akun
+        function renderTabelAkun() {
+            const tbody = document.getElementById('tabelAkun');
+            tbody.innerHTML = '';
+            akunList.forEach(akun => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${akun.nama}</td>
+                    <td class="text-end">${formatRupiah(akun.saldo)}</td>
+                `;
+            });
+            const { totalDebet, totalKredit } = hitungTotalKumulatif();
+            const saldoTotal = akunList.reduce((sum, akun) => sum + akun.saldo, 0);
+            document.getElementById('totalDebet').textContent = formatRupiah(totalDebet);
+            document.getElementById('totalKredit').textContent = formatRupiah(totalKredit);
+            document.getElementById('saldoTotal').textContent = formatRupiah(saldoTotal);
+            console.log('Tabel akun dirender, saldo total:', saldoTotal);
+        }
+
+        // Fungsi render tabel anggota
+        function renderTabelAnggota() {
+            const tbody = document.getElementById('tabelAnggota');
+            tbody.innerHTML = '';
+            anggotaList.forEach(anggota => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${anggota.noTabungan}</td>
+                    <td>${anggota.nama}</td>
+                    <td class="text-end">${formatRupiah(anggota.saldo)}</td>
+                    <td><button class="btn btn-sm btn-info" onclick="lihatBukuTabungan('${anggota.id}')">Lihat Buku</button></td>
+                `;
+            });
+            console.log('Tabel anggota dirender');
+        }
+
+        // Fungsi render tabel transaksi umum
+        function renderTabelTransaksiUmum() {
+            const tbody = document.getElementById('tabelBody');
+            tbody.innerHTML = '';
+            transaksiUmum.forEach(item => {
+                const akunDebet = akunList.find(a => a.id === item.akunDebet)?.nama || 'Tidak ditemukan';
+                const akunKredit = akunList.find(a => a.id === item.akunKredit)?.nama || 'Tidak ditemukan';
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.keterangan}</td>
+                    <td class="text-success">${akunDebet}</td>
+                    <td class="text-danger">${akunKredit}</td>
+                    <td class="text-end">${formatRupiah(item.jumlah)}</td>
+                `;
+            });
+            console.log('Tabel transaksi umum dirender, total:', transaksiUmum.length);
+        }
+
+        // Fungsi render tabel transaksi tabungan
+        function renderTabelTabungan() {
+            const tbody = document.getElementById('tabelTabungan');
+            tbody.innerHTML = '';
+            transaksiTabungan.forEach(item => {
+                const anggota = anggotaList.find(a => a.id === item.anggotaId)?.nama || 'Tidak ditemukan';
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${anggota}</td>
+                    <td><span class="${item.jenis === 'setoran' ? 'text-success' : 'text-danger'}">${item.jenis.toUpperCase()}</span></td>
+                    <td class="text-end">${formatRupiah(item.jumlah)}</td>
+                    <td>${item.keterangan}</td>
+                    <td class="text-end">${formatRupiah(item.saldoSetelah)}</td>
+                `;
+            });
+            console.log('Tabel tabungan dirender, total:', transaksiTabungan.length);
+        }
+
+        // Fungsi lihat buku tabungan per anggota (global untuk onclick)
+        function lihatBukuTabungan(anggotaId) {
+            console.log('Membuka buku tabungan untuk ID:', anggotaId);
+            const anggota = anggotaList.find(a => a.id === anggotaId);
+            if (!anggota) {
+                alert('Anggota tidak ditemukan!');
+                return;
+            }
+            document.getElementById('modalTitle').textContent = `Buku Tabungan: ${anggota.noTabungan} - ${anggota.nama}`;
+            const tbody = document.getElementById('modalTabel');
+            tbody.innerHTML = '';
+            const riwayat = transaksiTabungan.filter(t => t.anggotaId === anggotaId).sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+            riwayat.forEach(item => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <tr>
+                        <td>${item.tanggal}</td>
+                        <td><span class="${item.jenis === 'setoran' ? 'text-success' : 'text-danger'}">${item.jenis.toUpperCase()}</span></td>
+                        <td class="text-end">${formatRupiah(item.jumlah)}</td>
+                        <td>${item.keterangan}</td>
+                        <td class="text-end">${formatRupiah(item.saldoSetelah)}</td>
+                    </tr>
+                `;
+            });
+            if (riwayat.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">Belum ada transaksi</td></tr>';
+            }
+            const modal = new bootstrap.Modal(document.getElementById('modalBukuTabungan'));
+            modal.show();
+        }
+
+        // Fungsi format Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(angka || 0);
+        }
+
+        // Event listener untuk form tambah akun
+        document.getElementById('akunForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('namaAkun').value.trim();
+            const saldoAwal = parseFloat(document.getElementById('saldoAwal').value) || 0;
+
+            if (!nama) {
+                alert('Nama akun tidak boleh kosong!');
+                return;
+            }
+            if (akunList.find(a => a.nama.toLowerCase() === nama.toLowerCase())) {
+                alert('Nama akun sudah ada!');
+                return;
+            }
+
+            const newId = Date.now().toString();
+            akunList.push({ id: newId, nama, saldo: saldoAwal });
+            document.getElementById('akunForm').reset();
+            updateDropdownAkun();
+            renderTabelAkun();
+            localStorage.setItem('akunKas', JSON.stringify(akunList));
+            console.log('Akun baru ditambah:', nama);
+        });
+
+        // Event listener untuk form tambah anggota
+        document.getElementById('anggotaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('namaAnggota').value.trim();
+            const saldoAwal = parseFloat(document.getElementById('saldoAwalAnggota').value) || 0;
+
+            if (!nama) {
+                alert('Nama anggota tidak boleh kosong!');
+                return;
+            }
+            if (anggotaList.find(a => a.nama.toLowerCase() === nama.toLowerCase())) {
+                alert('Nama anggota sudah ada!');
+                return;
+            }
+
+            const newId = Date.now().toString();
+            const noTabungan = 'TAB' + Date.now().toString().slice(-6);
+            anggotaList.push({ id: newId, noTabungan, nama, saldo: saldoAwal });
+
+            // Update akun Tabungan Anggota
+            const akunTabungan = akunList.find(a => a.nama === 'Tabungan Anggota');
+            if (akunTabungan) akunTabungan.saldo += saldoAwal;
+
+            document.getElementById('anggotaForm').reset();
+            updateDropdownAnggota();
+            renderTabelAnggota();
+            renderTabelAkun();
+            localStorage.setItem('anggotaKas', JSON.stringify(anggotaList));
+            localStorage.setItem('akunKas', JSON.stringify(akunList));
+            console.log('Anggota baru ditambah:', nama);
+        });
+
+        // Event listener untuk form transaksi umum
+        document.getElementById('transaksiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById('tanggal').value;
+            const keterangan = document.getElementById('keterangan').value.trim();
+            const akunDebetId = document.getElementById('akunDebet').value;
+            const akunKreditId = document.getElementById('akunKredit').value;
+            const jumlah = parseFloat(document.getElementById('jumlah').value);
+
+            if (!tanggal || !keterangan || !akunDebetId || !akunKreditId || akunDebetId === akunKreditId || jumlah <= 0) {
+                alert('Pastikan semua field valid dan akun debet/kredit berbeda!');
+                return;
+            }
+
+            // Update saldo akun
+            const akunDebet = akunList.find(a => a.id === akunDebetId);
+            const akunKredit = akunList.find(a => a.id === akunKreditId);
+            if (akunDebet) akunDebet.saldo += jumlah;
+            if (akunKredit) akunKredit.saldo -= jumlah;
+
+            const newId = Date.now().toString();
+            transaksiUmum.unshift({ id: newId, tanggal, keterangan, akunDebet: akunDebetId, akunKredit: akunKreditId, jumlah });
+
+            document.getElementById('transaksiForm').reset();
+            document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
+            renderTabelTransaksiUmum();
+            renderTabelAkun();
+            localStorage.setItem('transaksiKas', JSON.stringify(transaksiUmum));
+            localStorage.setItem('akunKas', JSON.stringify(akunList));
+            console.log('Transaksi umum ditambah');
+        });
+
+        // Event listener untuk form transaksi tabungan
+        document.getElementById('tabunganForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const tanggal = document.getElementById('tanggalTabungan').value;
+            const anggotaId = document.getElementById('anggotaTabungan').value;
+            const jenis = document.getElementById('jenisTransaksi').value;
+            const jumlah = parseFloat(document.getElementById('jumlahTabungan').value);
+            const keterangan = document.getElementById('keteranganTabungan').value.trim();
+
+            if (!tanggal || !anggotaId || !jenis || jumlah <= 0 || !keterangan) {
+                alert('Pastikan semua field valid!');
+                return;
+            }
+
+            const anggota = anggotaList.find(a => a.id === anggotaId);
+            if (!anggota) {
+                alert('Anggota tidak ditemukan!');
+                return;
+            }
+
+            let saldoBaru = anggota.saldo;
+            let akunDebetId = akunList.find(a => a.nama === 'Kas')?.id || 'kas_default';
+            let akunKreditId = akunList.find(a => a.nama === 'Tabungan Anggota')?.id || 'tabungan_default';
+
+            if (jenis === 'setoran') {
+                saldoBaru += jumlah;
+                // Debet: Tabungan Anggota, Kredit: Kas
+                akunDebetId = akunList.find(a => a.nama === 'Tabungan Anggota')?.id || 'tabungan_default';
+                akunKreditId = akunList.find(a => a.nama === 'Kas')?.id || 'kas_default';
+            } else { // penarikan
+                if (saldoBaru < jumlah) {
+                    alert('Saldo tidak cukup untuk penarikan!');
+                    return;
+                }
+                saldoBaru -= jumlah;
+                // Debet: Kas, Kredit: Tabungan Anggota
+                // (sudah default di atas)
+            }
+
+            // Update saldo
+            anggota.saldo = saldoBaru;
+            const akunDebet = akunList.find(a => a.id === akunDebetId);
+            const akunKredit = akunList.find(a => a.id === akunKreditId);
+            if (akunDebet) akunDebet.saldo += jumlah;
+            if (akunKredit) akunKredit.saldo -= jumlah;
+
+            const newId = Date.now().toString();
+            const transaksiBaru = { id: newId, tanggal, anggotaId, jenis, jumlah, keterangan, saldoSetelah: saldoBaru };
+            transaksiTabungan.unshift(transaksiBaru);
+
+            // Tambah ke transaksi umum
+            const keteranganUmum = `${keterangan} (${jenis} ${anggota.nama})`;
+            transaksiUmum.unshift({ id: newId + '_umum', tanggal, keterangan: keteranganUmum, akunDebet: akunDebetId, akunKredit: akunKreditId, jumlah });
+
+            document.getElementById('tabunganForm').reset();
+            document.getElementById('tanggalTabungan').value = new Date().toISOString().split('T')[0];
+            renderTabelTabungan();
+            renderTabelTransaksiUmum();
+            renderTabelAnggota();
+            renderTabelAkun();
+            localStorage.setItem('transaksiTabungan', JSON.stringify(transaksiTabungan));
+            localStorage.setItem('anggotaKas', JSON.stringify(anggotaList));
+            localStorage.setItem('transaksiKas', JSON.stringify(transaksiUmum));
+            localStorage.setItem('akunKas', JSON.stringify(akunList));
+            console.log('Transaksi tabungan diproses:', jenis, 'untuk', anggota.nama);
+        });
+
+        // Event listener untuk hapus semua
+        document.getElementById('hapusSemua').addEventListener('click', function() {
+            if (confirm('Yakin ingin menghapus semua data? Ini irreversibel!')) {
+                akunList = [{ id: 'kas_default', nama: 'Kas', saldo: 0 }, { id: 'tabungan_default', nama: 'Tabungan Anggota', saldo: 0 }];
+                anggotaList = [];
+                transaksiUmum = [];
+                transaksiTabungan = [];
+                updateDropdownAkun();
+                updateDropdownAnggota();
+                renderTabelAkun();
+                renderTabelAnggota();
+                renderTabelTransaksiUmum();
+                renderTabelTabungan();
+                localStorage.setItem('akunKas', JSON.stringify(akunList));
+                localStorage.removeItem('anggotaKas');
+                localStorage.removeItem('transaksiKas');
+                localStorage.removeItem('transaksiTabungan');
+                console.log('Semua data dihapus');
+                alert('Data direset!');
+            }
+        });
+
+        // Set tanggal default
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('tanggal').value = today;
+        document.getElementById('tanggalTabungan').value = today;
+
+        // Render awal
+        console.log('Memulai render awal...');
+        updateDropdownAkun();
+        updateDropdownAnggota();
+        renderTabelAkun();
+        renderTabelAnggota();
+        renderTabelTransaksiUmum();
+        renderTabelTabungan();
+        console.log('Render awal selesai. Siap pakai!');
+    </script>
+</body>
+</html>
